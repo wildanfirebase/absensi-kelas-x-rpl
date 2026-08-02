@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekap Bulanan - ABSENSI KELAS X RPL</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <main class="main-content">
+        <div class="content-wrapper">
+            <div class="card animate-fade-in-up">
+                <div class="card-header">
+                    <h3>Rekap Absensi Bulanan</h3>
+                    <div style="display:flex; gap:0.5rem;">
+                        <button class="btn btn-outline btn-sm" id="btnExportExcel">📥 Excel</button>
+                        <button class="btn btn-outline btn-sm" id="btnExportPDF">📄 PDF</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div style="display:flex; gap:1rem; margin-bottom:1.5rem; align-items:flex-end; flex-wrap:wrap;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Bulan</label>
+                            <select id="bulanSelect" class="form-control"></select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Tahun</label>
+                            <select id="tahunSelect" class="form-control"></select>
+                        </div>
+                        <button class="btn btn-primary" id="btnTampilkan">Tampilkan</button>
+                    </div>
+
+                    <div id="loadingState" style="display:none; text-align:center; padding:2rem;">
+                        <div class="spinner" style="margin:0 auto;"></div><p>Memuat...</p>
+                    </div>
+
+                    <div class="table-container" id="tableContainer" style="display:none;">
+                        <table id="rekapTable">
+                            <thead>
+                                <tr><th>No</th><th>NIS</th><th>Nama</th><th>Hadir</th><th>Izin</th><th>Sakit</th><th>Alpa</th><th>Persentase</th></tr>
+                            </thead>
+                            <tbody id="rekapTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="emptyState" style="display:none; text-align:center; padding:2rem;">
+                        <p>📭 Tidak ada data untuk bulan ini.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/export-pdf.js"></script>
+    <script src="js/rekap-bulanan.js"></script>
+   <script src="js/toast.js"></script>
+<script src="js/loading.js"></script>
+<script src="js/error-handler.js"></script>
+    </script>
+    <script>initSidebar('Rekap Bulanan');</script>
+</body>
+</html>

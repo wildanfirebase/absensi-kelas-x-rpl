@@ -1,0 +1,11 @@
+/* JADWAL STYLES */
+.toggle-aktif {
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
+.toggle-aktif.aktif { background: #DCFCE7; color: #166534; }
+.toggle-aktif.nonaktif { background: #F1F5F9; color: #475569; }

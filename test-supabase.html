@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Supabase</title>
+    <!-- CDN Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body { font-family: sans-serif; padding: 1rem; }
+        .log { background: #f0f0f0; padding: 0.5rem; margin: 0.3rem 0; border-radius: 4px; }
+        .success { color: green; }
+        .warning { color: orange; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Test Supabase Connection</h1>
+    <div id="output"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script>
+        const output = document.getElementById('output');
+        function log(msg, type = '') {
+            const div = document.createElement('div');
+            div.className = 'log ' + type;
+            div.textContent = msg;
+            output.appendChild(div);
+        }
+
+        log('APP_CONFIG loaded: ' + JSON.stringify(APP_CONFIG));
+        log('Supabase URL: ' + APP_CONFIG.SUPABASE_URL);
+        log('Initializing client...');
+        const client = getSupabase();
+        if (client) {
+            log('✅ Supabase client siap digunakan: ' + typeof client, 'success');
+        } else {
+            log('⚠️ Supabase client belum aktif. Edit js/config.js dengan kredensial asli.', 'warning');
+        }
+    </script>
+</body>
+</html>

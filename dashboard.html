@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ABSENSI KELAS X RPL</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- CDN Supabase & Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <main class="main-content" id="mainContent">
+        <div class="content-wrapper">
+            <!-- Stat Cards -->
+            <div class="stats-grid">
+                <div class="stat-card animate-fade-in-up" style="animation-delay:0.1s">
+                    <div class="stat-icon" style="background:#DBEAFE;">👨‍🎓</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Siswa</span>
+                        <span class="stat-value" id="totalSiswa">-</span>
+                    </div>
+                </div>
+                <div class="stat-card animate-fade-in-up" style="animation-delay:0.2s">
+                    <div class="stat-icon" style="background:#DCFCE7;">✅</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Hadir Hari Ini</span>
+                        <span class="stat-value text-success" id="hadirHariIni">-</span>
+                    </div>
+                </div>
+                <div class="stat-card animate-fade-in-up" style="animation-delay:0.3s">
+                    <div class="stat-icon" style="background:#FEF3C7;">📝</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Izin</span>
+                        <span class="stat-value text-warning" id="izinHariIni">-</span>
+                    </div>
+                </div>
+                <div class="stat-card animate-fade-in-up" style="animation-delay:0.4s">
+                    <div class="stat-icon" style="background:#FFE4E6;">🏥</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Sakit</span>
+                        <span class="stat-value text-danger" id="sakitHariIni">-</span>
+                    </div>
+                </div>
+                <div class="stat-card animate-fade-in-up" style="animation-delay:0.5s">
+                    <div class="stat-icon" style="background:#F1F5F9;">❌</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Alpa</span>
+                        <span class="stat-value text-secondary" id="alpaHariIni">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ringkasan & Quick Actions -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem;" class="dashboard-grid-2">
+                <div class="card animate-fade-in-up" style="animation-delay:0.2s">
+                    <div class="card-header">
+                        <h3>Ringkasan Absensi Hari Ini</h3>
+                        <span class="badge badge-primary">Live</span>
+                    </div>
+                    <div class="card-body" style="padding:1rem;">
+                        <div style="display:flex;flex-direction:column;gap:0.75rem;" id="ringkasanSesi">
+                            <div style="display:flex;justify-content:space-between;padding:0.5rem;background:#F8FAFC;border-radius:8px;">
+                                <span>📅 Pagi</span>
+                                <span id="statusPagi">-</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;padding:0.5rem;background:#F8FAFC;border-radius:8px;">
+                                <span>🌤️ Siang</span>
+                                <span id="statusSiang">-</span>
+                            </div>
+                        </div>
+                        <div style="margin-top:1rem;text-align:center;">
+                            <span style="font-size:2rem;font-weight:700;color:#2563EB;" id="persentaseBulanIni">-</span>
+                            <p style="font-size:0.85rem;">Persentase Kehadiran Bulan Ini</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-fade-in-up" style="animation-delay:0.3s">
+                    <div class="card-header">
+                        <h3>Aksi Cepat</h3>
+                    </div>
+                    <div class="card-body" style="display:flex;flex-direction:column;gap:0.75rem;">
+                        <a href="absensi.html?sesi=pagi" class="btn btn-primary w-full">✅ Absensi Pagi</a>
+                        <a href="absensi.html?sesi=siang" class="btn btn-outline w-full">🌤️ Absensi Siang</a>
+                        <a href="siswa.html?action=tambah" class="btn btn-ghost w-full" style="border:1px solid #E2E8F0;">➕ Tambah Siswa Baru</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grafik Kehadiran -->
+            <div class="card animate-fade-in-up mt-2" style="animation-delay:0.4s">
+                <div class="card-header">
+                    <h3>Grafik Kehadiran 7 Hari Terakhir</h3>
+                </div>
+                <div class="card-body" style="padding:1rem;">
+                    <canvas id="chartKehadiran" style="max-height:300px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', async () => {
+            const user = await Auth.requireAuth();
+            if (user) {
+                initSidebar('Dashboard');
+                loadDashboard();
+            }
+        });
+    </script>
+</body>
+</html>

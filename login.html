@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ABSENSI KELAS X RPL</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #2563EB; --dark-navy: #0F172A; --bg: #F8FAFC;
+            --white: #FFFFFF; --text: #0F172A; --secondary: #64748B;
+            --border: #E2E8F0; --danger: #EF4444; --radius: 12px;
+            --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.08), 0 4px 10px -5px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            display: flex; align-items: center; justify-content: center;
+            min-height: 100vh; padding: 1rem; color: var(--text);
+        }
+        .login-container { width: 100%; max-width: 420px; }
+        .login-card {
+            background: var(--white); border-radius: var(--radius);
+            box-shadow: var(--shadow-lg); padding: 2.5rem 2rem;
+            border: 1px solid var(--border);
+        }
+        .login-header { text-align: center; margin-bottom: 2rem; }
+        .login-header .logo {
+            width: 48px; height: 48px; background: var(--primary);
+            border-radius: 12px; display: flex; align-items: center;
+            justify-content: center; margin: 0 auto 1rem; color: white;
+            font-size: 1.5rem; font-weight: 700;
+        }
+        .login-header h1 { font-size: 1.5rem; font-weight: 700; color: var(--dark-navy); margin-bottom: 0.25rem; }
+        .login-header p { color: var(--secondary); font-size: 0.9rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text); }
+        .form-group input {
+            width: 100%; padding: 0.7rem 0.9rem; font-size: 0.95rem;
+            border: 1px solid var(--border); border-radius: 8px; outline: none;
+            transition: border 0.2s, box-shadow 0.2s; background: var(--bg);
+        }
+        .form-group input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); background: var(--white); }
+        .form-group input::placeholder { color: #94a3b8; }
+        .remember-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; font-size: 0.85rem; }
+        .remember-row label { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; color: var(--secondary); }
+        .remember-row input[type="checkbox"] { accent-color: var(--primary); width: 16px; height: 16px; }
+        .forgot-link { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .btn-login {
+            width: 100%; padding: 0.75rem; background: var(--primary); color: white;
+            border: none; border-radius: 8px; font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        }
+        .btn-login:hover { background: #1d4ed8; box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
+        .btn-login:active { transform: scale(0.97); }
+        .btn-login.loading { pointer-events: none; opacity: 0.7; }
+        .spinner {
+            width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite;
+            display: none;
+        }
+        .btn-login.loading .spinner { display: inline-block; }
+        .btn-login.loading .btn-text { display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .message-box {
+            padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.85rem; margin-bottom: 1.25rem; display: none;
+        }
+        .message-box.show { display: block; }
+        .error-message { background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; }
+        .info-message { background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E40AF; }
+        .success-message { background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534; }
+        .login-footer { text-align: center; margin-top: 1.5rem; color: var(--secondary); font-size: 0.8rem; }
+        @media (max-width: 480px) { .login-card { padding: 1.5rem 1.2rem; } .login-header h1 { font-size: 1.3rem; } }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">📋</div>
+                <h1>ABSENSI KELAS X RPL</h1>
+                <p>Silakan login untuk melanjutkan</p>
+            </div>
+
+            <div id="debugInfo" class="message-box info-message"></div>
+            <div id="errorMessage" class="message-box error-message">
+                <span id="errorText"></span>
+            </div>
+
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="admin@sekolah.sch.id" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Masukkan password" required autocomplete="current-password">
+                </div>
+                <div class="remember-row">
+                    <label><input type="checkbox" id="rememberMe"> Ingat saya</label>
+                    <a href="#" class="forgot-link" onclick="alert('Hubungi administrator')">Lupa password?</a>
+                </div>
+                <button type="submit" class="btn-login" id="loginButton">
+                    <span class="btn-text">Masuk</span>
+                    <div class="spinner"></div>
+                </button>
+            </form>
+        </div>
+        <div class="login-footer">&copy; 2026 ABSENSI KELAS X RPL. All rights reserved. Created By Moh. Wildan.S</div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        const debugInfo = document.getElementById('debugInfo');
+        const errorMessage = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+        const loginButton = document.getElementById('loginButton');
+
+        function showDebug(msg, type = 'info') {
+            debugInfo.textContent = msg;
+            debugInfo.className = 'message-box ' + (type === 'error' ? 'error-message' : type === 'success' ? 'success-message' : 'info-message') + ' show';
+        }
+        function hideDebug() {
+            debugInfo.classList.remove('show');
+        }
+
+        // Cek apakah ini dari logout
+        const urlParams = new URLSearchParams(window.location.search);
+        const isLogout = urlParams.get('logout') === '1';
+
+        (async function() {
+            // Jika baru logout, jangan cek session
+            if (isLogout) {
+                showDebug('✅ Anda telah berhasil logout.', 'success');
+                if (window.history && window.history.replaceState) {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+                return;
+            }
+
+            // Pastikan Supabase client siap
+            if (!APP_CONFIG.SUPABASE_URL || APP_CONFIG.SUPABASE_URL.includes('YOUR_PROJECT_ID')) {
+                showDebug('⚠️ Supabase URL belum dikonfigurasi.', 'error');
+                return;
+            }
+            if (!APP_CONFIG.SUPABASE_ANON_KEY || APP_CONFIG.SUPABASE_ANON_KEY === 'YOUR_ANON_KEY') {
+                showDebug('⚠️ Supabase Anon Key belum dikonfigurasi.', 'error');
+                return;
+            }
+
+            const supabase = window.getSupabase();
+            if (!supabase) {
+                showDebug('❌ Gagal menginisialisasi Supabase.', 'error');
+                return;
+            }
+
+            // Jika session masih aktif (browser belum ditutup), langsung redirect
+            const redirected = await Auth.redirectIfAuthenticated();
+            if (redirected) return;
+
+            // Jika tidak ada session, tampilkan form login
+            showDebug('ℹ️ Silakan login untuk melanjutkan.', 'info');
+        })();
+
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            hideDebug();
+            errorMessage.classList.remove('show');
+
+            if (!email || !password) {
+                errorText.textContent = 'Email dan password wajib diisi.';
+                errorMessage.classList.add('show');
+                return;
+            }
+
+            loginButton.classList.add('loading');
+
+            // Proses login
+            const result = await Auth.login(email, password, rememberMe);
+
+            loginButton.classList.remove('loading');
+
+            if (result.success) {
+                showDebug('✅ Login berhasil! Mengalihkan...', 'success');
+                // Hapus flag just_logged_out jika ada
+                sessionStorage.removeItem('just_logged_out');
+                setTimeout(() => {
+                    window.location.replace('dashboard.html');
+                }, 500);
+            } else {
+                errorText.textContent = result.error || 'Login gagal.';
+                errorMessage.classList.add('show');
+                showDebug('❌ Error: ' + result.error, 'error');
+                if (result.error?.includes('Email not confirmed')) {
+                    showDebug('ℹ️ Email belum dikonfirmasi. Cek inbox.', 'info');
+                } else if (result.error?.includes('Invalid login credentials')) {
+                    showDebug('ℹ️ Periksa email dan password.', 'info');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Siswa - ABSENSI KELAS X RPL</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/siswa.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <main class="main-content">
+        <div class="content-wrapper">
+            <div class="card animate-fade-in-up">
+                <div class="card-header">
+                    <h3>Data Siswa</h3>
+                    <button class="btn btn-primary" id="btnTambah">➕ Tambah Siswa</button>
+                </div>
+                <div class="card-body">
+                    <!-- Debug Box (kuning) -->
+                    <div id="debugData" style="background:#FFF3CD; border:1px solid #F59E0B; padding:0.75rem; border-radius:6px; margin-bottom:1rem; font-size:0.85rem; display:none;"></div>
+
+                    <div style="display:flex; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+                        <input type="text" id="searchInput" class="form-control" placeholder="Cari nama atau NIS..." style="flex:1; min-width:200px;">
+                        <select id="filterStatus" class="form-control" style="width:150px;">
+                            <option value="">Semua Status</option>
+                            <option value="aktif">Aktif</option>
+                            <option value="nonaktif">Nonaktif</option>
+                        </select>
+                        <button class="btn btn-ghost" id="btnRefresh">🔄</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>No</th><th>NIS</th><th>Nama</th><th>JK</th><th>No. HP</th><th>Status</th><th>Aksi</th></tr></thead>
+                            <tbody id="siswaTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem; flex-wrap:wrap; gap:0.5rem;">
+                        <span id="pageInfo" style="font-size:0.85rem; color:#64748B;"></span>
+                        <div id="paginationButtons" style="display:flex; gap:0.3rem;"></div>
+                    </div>
+
+                    <div id="loadingState" style="display:none; text-align:center; padding:2rem;">
+                        <div class="spinner" style="margin:0 auto;"></div>
+                        <p>Memuat data...</p>
+                    </div>
+                    <div id="emptyState" style="display:none; text-align:center; padding:2rem;">
+                        <p>📭 Tidak ada data siswa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Tambah/Edit -->
+    <div class="modal-overlay" id="modalTambah">
+        <div class="modal">
+            <div class="modal-header"><h3 id="modalTitle">Tambah Siswa</h3><button class="modal-close" id="btnCloseModal">&times;</button></div>
+            <div class="modal-body">
+                <form id="formSiswa" novalidate>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                        <div class="form-group"><label>Nomor Absen *</label><input type="number" id="nomor_absen" class="form-control" required></div>
+                        <div class="form-group"><label>NIS *</label><input type="text" id="nis" class="form-control" required></div>
+                    </div>
+                    <div class="form-group"><label>Nama Lengkap *</label><input type="text" id="nama" class="form-control" required></div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                        <div class="form-group"><label>Jenis Kelamin</label><select id="jenis_kelamin" class="form-control"><option value="">Pilih</option><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+                        <div class="form-group"><label>No. HP</label><input type="text" id="no_hp" class="form-control"></div>
+                    </div>
+                    <div class="form-group"><label>Alamat</label><textarea id="alamat" class="form-control" rows="2"></textarea></div>
+                    <div class="form-group"><label>Status</label><select id="status" class="form-control"><option value="aktif">Aktif</option><option value="nonaktif">Nonaktif</option></select></div>
+                    <input type="hidden" id="editId">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" id="btnBatal">Batal</button>
+                <button class="btn btn-primary" id="btnSimpan"><span class="btn-text">Simpan</span></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/loading.js"></script>
+  <script src="js/error-handler.js"></script>
+    <script src="js/siswa.js"></script>
+    <script>
+        initSidebar('Data Siswa');
+    </script>
+</body>
+</html>

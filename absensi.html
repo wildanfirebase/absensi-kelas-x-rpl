@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi - ABSENSI KELAS X RPL</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/absensi.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <main class="main-content">
+        <div class="content-wrapper">
+            <div class="card animate-fade-in-up">
+                <div class="card-header">
+                    <div>
+                        <h3 id="absensiTitle">Absensi</h3>
+                        <p style="font-size:0.85rem; color:var(--text-secondary);" id="absensiDate"></p>
+                    </div>
+                    <div style="display:flex; gap:0.5rem; align-items:center;">
+                        <span id="timerDisplay" style="font-weight:700; font-size:1.2rem; color:#2563EB;"></span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div style="display:flex; gap:1rem; margin-bottom:1rem; align-items:center; flex-wrap:wrap;">
+                        <label style="font-weight:600;">Sesi:</label>
+                        <select id="sesiSelect" class="form-control" style="width:150px;">
+                            <option value="pagi">Pagi (08:00-09:00)</option>
+                            <option value="siang">Siang (10:00-10:30)</option>
+                        </select>
+                        <span id="statusSesi" style="font-size:0.9rem; font-weight:600;"></span>
+                    </div>
+
+                    <div id="infoBox" style="display:none; padding:1rem; border-radius:8px; margin-bottom:1rem; text-align:center; font-weight:600;"></div>
+
+                    <div id="loadingState" style="display:none; text-align:center; padding:2rem;">
+                        <div class="spinner" style="margin:0 auto;"></div>
+                        <p>Memuat data...</p>
+                    </div>
+
+                    <div class="table-container" id="tableContainer" style="display:none;">
+                        <table>
+                            <thead>
+                                <tr><th>No</th><th>NIS</th><th>Nama</th><th>Status</th><th id="thKeterangan">Keterangan</th><th>Aksi</th></tr>
+                            </thead>
+                            <tbody id="absensiTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div style="display:flex; gap:0.5rem; margin-top:1rem; justify-content:flex-end;" id="actionButtons">
+                        <button class="btn btn-outline btn-sm" id="btnTandaiSemua">✅ Tandai Semua Hadir</button>
+                        <button class="btn btn-primary" id="btnSimpan">💾 Simpan Absensi</button>
+                    </div>
+
+                    <div id="emptyState" style="display:none; text-align:center; padding:2rem;">
+                        <p>📭 Tidak ada siswa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/loading.js"></script>
+    <script src="js/error-handler.js"></script>
+    <script src="js/absensi.js"></script>
+    <script>
+        // Inisialisasi sidebar setelah semua script siap
+        window.addEventListener('DOMContentLoaded', function() {
+            initSidebar('Absensi');
+        });
+    </script>
+</body>
+</html>
